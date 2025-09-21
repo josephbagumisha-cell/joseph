@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty of Science & Tech - Muteesa I Royal University</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+            min-height: 100vh;1a4f8a
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: #1a4f8a; /* MRU Blue */
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 40px;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Main Content Layout */
+        .container {
+            display: flex;
+            flex: 1;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(to bottom, #1a4f8a, #2c6bb0);
+            color: white;
+            padding: 2rem 0;
+            position: fixed;
+            height: 100%;
+            overflow-y: auto;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-header {
+            padding: 0 1.5rem 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 1rem;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: white;
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            transition: background-color 0.3s;
+        }
+
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-left: 4px solid #ffcc00;
+        }
+
+        .sidebar-menu i {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 250px;
+            padding: 2rem;
+        }
+
+        .page-title {
+            color: #1a4f8a;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #ffcc00;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            background-color: #f0f5ff;
+            color: #1a4f8a;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: #f9fbfe;
+        }
+
+        .course-code {
+            color: #1a4f8a;
+            font-weight: 600;
+        }
+
+        .credits {
+            text-align: center;
+        }
+
+        /* Page Content Styles */
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .contact-card {
+            background: linear-gradient(135deg, #f0f5ff, #e1ebff);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #1a4f8a;
+        }
+
+        .contact-card h3 {
+            color: #1a4f8a;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card p {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a4f8a;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #ffcc00;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="logo">
+            <i class="fas fa-graduation-cap fa-2x"></i>
+            <span class="logo-text">MRU - Faculty of Science & Technology</span>
+        </div>
+        <div class="nav-links">
+            <a href="#" class="nav-link active" data-target="home"><i class="fas fa-home"></i> Home</a>
+            <a href="#" class="nav-link" data-target="about"><i class="fas fa-info-circle"></i> About</a>
+            <a href="#" class="nav-link" data-target="contact"><i class="fas fa-envelope"></i> Contact</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h3>Faculty Portal</h3>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="#" class="sidebar-link active" data-target="dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="#" class="sidebar-link" data-target="courses"><i class="fas fa-book"></i> Courses</a></li>
+                <li><a href="#" class="sidebar-link" data-target="settings"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="#" class="sidebar-link" data-target="profile"><i class="fas fa-user"></i> Profile</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Home/Dashboard Content -->
+            <section id="home" class="content-section active">
+                <h1 class="page-title">Welcome to Faculty of Science & Technology</h1>
+                
+                <div class="card">
+                    <h2><i class="fas fa-graduation-cap"></i> About Our Faculty</h2>
+                    <p>The Faculty of Science and Technology at Muteesa I Royal University offers cutting-edge programs designed to prepare students for careers in the rapidly evolving tech industry. Our curriculum combines theoretical knowledge with practical skills.</p>
+                    <p>Our faculty members are experienced professionals and researchers committed to providing quality education and mentorship to the next generation of technology leaders.</p>
+                </div>
+
+                <div class="card">
+                    <h2><i class="fas fa-newspaper"></i> Latest News</h2>
+                    <ul style="padding-left: 1.5rem;">
+                        <li>New Computer Labs opening next month</li>
+                        <li>Annual Science Symposium scheduled for December 2025</li>
+                        <li>Registration for new courses now open</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- About Content -->
+            <section id="about" class="content-section">
+                <h1 class="page-title">About the Faculty</h1>
+                
+                <div class="card">
+                    <h2><i class="fas fa-history"></i> Our History</h2>
+                    <p>Established in 2007, the Faculty of Science and Technology has grown to become one of the leading technology education providers in the region. We started with just two programs and have expanded to offer over 15 undergraduate and graduate programs.</p>
+                </div>
+
+                <div class="card">
+                    <h2><i class="fas fa-bullseye"></i> Our Mission</h2>
+                    <p>To provide quality education in science and technology that equips students with the knowledge, skills, and ethical values necessary for professional practice and lifelong learning.</p>
+                </div>
+
+                <div class="card">
+                    <h2><i class="fas fa-eye"></i> Our Vision</h2>
+                    <p>To be a center of excellence in science and technology education, research, and innovation that contributes to the development of the nation and the global community.</p>
+                </div>
+            </section>
+
+            <!-- Contact Content -->
+            <section id="contact" class="content-section">
+                <h1 class="page-title">Contact Us</h1>
+                
+                <div class="card">
+                    <h2><i class="fas fa-map-marker-alt"></i> Get in Touch</h2>
+                    <p>We'd love to hear from you. Here's how you can reach us:</p>
+                    
+                    <div class="contact-info">
+                        <div class="contact-card">
+                            <h3><i class="fas fa-envelope"></i> Email</h3>
+                            <p>General Inquiries: info.sci-tech@mru.ac.ug</p>
+                            <p>Admissions: admissions.sci-tech@mru.ac.ug</p>
+							<p>Email :  josephbagumisha@gmail.com</p>
+                        </div>
+                        
+                        <div class="contact-card">
+                            <h3><i class="fas fa-phone"></i> Phone</h3>
+                            <p>Main Office: +256 708971293</p>
+                            <p>Admissions: +256 758491063</p>
+                        </div>
+                        
+                        <div class="contact-card">
+                            <h3><i class="fas fa-map-marker-alt"></i> Address</h3>
+                            <p>Faculty of Science and Technology</p>
+                            <p>Muteesa I Royal University</p>
+                            <p>P.O. Box 12345, Masaka, Uganda</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+			
+
+            <!-- Courses Content -->
+            <section id="courses" class="content-section">
+                <h1 class="page-title">Courses Offered - Faculty of Science & Technology</h1>
+                
+                <div class="card">
+                    <h2><i class="fas fa-list-ol"></i> Undergraduate Programs</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Course Code</th>
+                                <th>Course Name</th>
+                                <th>Credits</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td class="course-code">CSC101</td>
+                                <td>Introduction to Computer Science</td>
+                                <td class="credits">4</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td class="course-code">BIT202</td>
+                                <td>Database Management Systems</td>
+                                <td class="credits">3</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td class="course-code">NET301</td>
+                                <td>Computer Networks and Security</td>
+                                <td class="credits">4</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td class="course-code">SWE401</td>
+                                <td>Software Engineering Principles</td>
+                                <td class="credits">3</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card">
+                    <h2><i class="fas fa-list-ol"></i> Graduate Programs</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Course Code</th>
+                                <th>Course Name</th>
+                                <th>Credits</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td class="course-code">MSC601</td>
+                                <td>Advanced Algorithms</td>
+                                <td class="credits">4</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td class="course-code">MSC602</td>
+                                <td>Machine Learning</td>
+                                <td class="credits">4</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td class="course-code">MSC603</td>
+                                <td>Cloud Computing</td>
+                                <td class="credits">3</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td class="course-code">MSC604</td>
+                                <td>Research Methodology</td>
+                                <td class="credits">3</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Settings Content -->
+            <section id="settings" class="content-section">
+                <h1 class="page-title">Settings</h1>
+                
+                <div class="card">
+                    <h2><i class="fas fa-cog"></i> Account Settings</h2>
+                    <form style="margin-top: 1rem;">
+                        <div style="margin-bottom: 1rem;">
+                            <label for="email" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Email Address</label>
+                            <input type="email" id="email" style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px;" value="student@mru.ac.ug">
+                        </div>
+                        
+                        <div style="margin-bottom: 1rem;">
+                            <label for="notifications" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Notification Preferences</label>
+                            <select id="notifications" style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px;">
+                                <option>Email and Push Notifications</option>
+                                <option>Email Only</option>
+                                <option>Push Only</option>
+                                <option>No Notifications</option>
+                            </select>
+                        </div>
+                        
+                        <button type="button" style="background-color: #1a4f8a; color: white; padding: 0.8rem 1.5rem; border: none; border-radius: 4px; cursor: pointer;">Save Changes</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h2><i class="fas fa-lock"></i> Privacy Settings</h2>
+                    <div style="margin-top: 1rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid #eee;">
+                            <div>
+                                <h3 style="margin-bottom: 0.2rem;">Profile Visibility</h3>
+                                <p style="color: #666;">Who can see your profile information</p>
+                            </div>
+                            <select style="padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                                <option>Public</option>
+                                <option>Students Only</option>
+                                <option>Faculty Only</option>
+                                <option>Private</option>
+                            </select>
+                        </div>
+                        
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0;">
+                            <div>
+                                <h3 style="margin-bottom: 0.2rem;">Data Sharing</h3>
+                                <p style="color: #666;">Allow usage data to improve experience</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profile Content -->
+            <section id="profile" class="content-section">
+                <h1 class="page-title">User Profile</h1>
+                
+                <div class="card">
+                    <div style="display: flex; gap: 2rem; align-items: center;">
+                        <div style="width: 120px; height: 120px; border-radius: 50%; background-color: #1a4f8a; display: flex; justify-content: center; align-items: center; color: white; font-size: 3rem;">
+                            JS
+                        </div>
+                        <div>
+                            <h2>BAGUMISHA JOSEPH</h2>
+                            <p>Bacheor's of Information Technology Student</p>
+                            <p>Registration No: 25/U/BIT/0020/M/DAY</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2><i class="fas fa-info-circle"></i> Personal Information</h2>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1rem;">
+                        <div>
+                            <p style="font-weight: 500;">Email</p>
+                            <p>josephbagumisha@gmail.com</p>
+                        </div>
+                        <div>
+                            <p style="font-weight: 500;">Phone</p>
+                            <p>+256 708971293</p>
+                        </div>
+                        <div>
+                            <p style="font-weight: 500;">Date of Birth</p>
+                            <p>08 December 2025</p>
+                        </div>
+                        <div>
+                            <p style="font-weight: 500;">Nationality</p>
+                            <p>Ugandan</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2><i class="fas fa-book"></i> Academic Information</h2>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1rem;">
+                        <div>
+                            <p style="font-weight: 500;">Program</p>
+                            <p>Bachelor of information Technology</p>
+                        </div>
+                        <div>
+                            <p style="font-weight: 500;">Year of Study</p>
+                            <p>	2025-2026</p>
+                        </div>
+                        <div>
+                            <p style="font-weight: 500;">Student Status</p>
+                            <p>Active</p>
+                        </div>
+                        <div>
+                            <p style="font-weight: 500;">Expected Graduation</p>
+                            <p>May 2029</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="copyright">
+                &copy; 2025 Muteesa I Royal University. All Rights Reserved.
+            </div>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Handle nav links
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = this.getAttribute('data-target');
+                    
+                    // Update active states
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show the target section
+                    showSection(target);
+                });
+            });
+            
+            // Handle sidebar links
+            const sidebarLinks = document.querySelectorAll('.sidebar-link');
+            sidebarLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = this.getAttribute('data-target');
+                    
+                    // Update active states
+                    sidebarLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show the target section
+                    showSection(target);
+                });
+            });
+            
+            // Function to show a specific section
+            function showSection(sectionId) {
+                // Hide all sections
+                const sections = document.querySelectorAll('.content-section');
+                sections.forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Show the target section
+                const targetSection = document.getElementById(sectionId);
+                if (targetSection) {
+                    targetSection.classList.add('active');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
